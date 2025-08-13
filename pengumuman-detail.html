@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pengumuman - BKPSDM Sorong Selatan</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <span>BK</span>
+                </div>
+                <div class="logo-text">
+                    <h1>BKPSDM</h1>
+                    <p>Kabupaten Sorong Selatan</p>
+                </div>
+            </div>
+            <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html">Beranda</a>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-dropdown-trigger">
+                            Tentang <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="nav-dropdown-menu">
+                            <a href="profil-bkpsdm.html">Profil BKPSDM</a>
+                            <a href="profil-pimpinan.html">Profil Pimpinan</a>
+                        </div>
+                    </div>
+                    <a href="pengumuman.html">Pengumuman</a>
+                    <a href="kontak.html">Kontak</a>
+                </nav>
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <h3>Menu Navigasi</h3>
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="mobile-menu-content">
+        <p>Akses cepat ke semua halaman utama BKPSDM Sorong Selatan</p>
+        <nav class="mobile-nav">
+            <a href="index.html">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="pengumuman.html">Pengumuman</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </div>
+</div>
+
+
+<main>
+     <!-- Breadcrumb -->
+        <section class="breadcrumb-section">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Beranda</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="pengumuman.html">Pengumuman</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>pengumuman-detail</span>
+                </div>
+            </div>
+        </section>
+        
+    <section class="news-section" style="padding:64px 0; background:#fff;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge news-badge">Pengumuman</div>
+                <h2 class="section-title" id="announcement-title">Judul Pengumuman</h2>
+                <p class="date" id="announcement-date"></p>
+            </div>
+            <div class="news-main">
+                <div class="news-card" style="max-width:700px; margin:auto;">
+                    <div class="news-content-area" id="announcement-content">
+                        <p>Konten pengumuman akan tampil di sini...</p>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:32px;">
+                    <a href="pengumuman.html" class="btn btn-outline">
+                        ← Kembali ke daftar pengumuman
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Data contoh (bisa diganti dengan fetch API dari backend)
+    const announcements = [
+        {
+            id: 1,
+            title: "Seleksi CPNS Kabupaten Sorong Selatan 2025",
+            date: "12 Agustus 2025",
+            content: `
+                <p>BKPSDM Kabupaten Sorong Selatan membuka pendaftaran seleksi CPNS tahun 2025.</p>
+                <p>Persyaratan:</p>
+                <ul>
+                    <li>Warga Negara Indonesia</li>
+                    <li>Minimal pendidikan S1</li>
+                    <li>Usia maksimal 35 tahun</li>
+                </ul>
+                <p>Pendaftaran dibuka mulai 15 Agustus hingga 30 Agustus 2025.</p>
+            `
+        },
+        {
+            id: 2,
+            title: "Jadwal Diklat Kepemimpinan 2025",
+            date: "8 Agustus 2025",
+            content: `
+                <p>Berikut jadwal Diklat Kepemimpinan bagi ASN tahun 2025.</p>
+                <p>Pelaksanaan dimulai pada 5 September 2025 di Gedung BKPSDM.</p>
+            `
+        }
+    ];
+
+    // Ambil ID dari URL
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+
+    // Temukan pengumuman
+    const announcement = announcements.find(a => a.id === id);
+
+    if (announcement) {
+        document.getElementById("announcement-title").innerText = announcement.title;
+        document.getElementById("announcement-date").innerText = announcement.date;
+        document.getElementById("announcement-content").innerHTML = announcement.content;
+    } else {
+        document.getElementById("announcement-title").innerText = "Pengumuman tidak ditemukan";
+    }
+</script>
+
+</body>
+</html>
